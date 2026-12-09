@@ -74,6 +74,12 @@ def solve_numbers(nums):
         mark += 1
         dist[s] = 0
         stamp[s] = mark
+        if len(targets) == 1 and s in targets:
+            # Every query from this start asks for the start itself: the
+            # answer is 0 and no heap search is needed at all.
+            for qi in targets[s]:
+                answers[qi] = 0
+            continue
         heap = [(0, s)]
         remaining = len(targets)
         while heap and remaining:

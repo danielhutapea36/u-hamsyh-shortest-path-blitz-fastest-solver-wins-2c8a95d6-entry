@@ -30,12 +30,12 @@ Local timings (Python 3.12 on this machine; the grader runs Python 3.13 and is s
 
 | shape | this entry | plain reference | speedup |
 |---|---:|---:|---:|
-| practice-like: 13,003 nodes, 27,207 edges, 10,000 queries, 3 sources | 104.5 ms | 136.3 ms | 1.30x |
-| many ties (weights 0–2): 12,345 nodes, 35,249 edges, 10,000 queries | 107.7 ms | 136.1 ms | 1.26x |
-| wide fan-out: 21,003 nodes, 52,120 edges, 10,001 queries | 144.4 ms | 189.7 ms | 1.31x |
-| long chain: 20,000 nodes, 22,857 edges, 10,001 queries | 109.3 ms | 138.1 ms | 1.26x |
-| many sources: 291 sources over small components, 1,054 queries | 69.9 ms | 90.3 ms | 1.29x |
-| random sparse: 15,000 nodes, 30,000 edges, 15,000 queries | 113.4 ms | 142.0 ms | 1.25x |
+| practice-like: 13,003 nodes, 27,207 edges, 10,000 queries, 3 sources | 103.1 ms | 124.9 ms | 1.21x |
+| many ties (weights 0–2): 12,345 nodes, 35,249 edges, 10,000 queries | 106.9 ms | 146.3 ms | 1.37x |
+| wide fan-out: 21,003 nodes, 52,120 edges, 10,001 queries | 138.6 ms | 188.5 ms | 1.36x |
+| long chain: 20,000 nodes, 22,857 edges, 10,001 queries | 110.4 ms | 149.7 ms | 1.36x |
+| many sources: 291 sources over small components, 1,054 queries | 73.7 ms | 97.4 ms | 1.32x |
+| random sparse: 15,000 nodes, 30,000 edges, 15,000 queries | 120.2 ms | 173.9 ms | 1.45x |
 
 The solver was also tried in four other shapes before settling on the packed-edge form: plain tuple adjacency, a CSR flat-array layout, parallel vertex/weight lists, and a settled-stamp pop check. The packed form was fastest or near-fastest on every shape; a Dial-bucket variant was tried on the all-ties shape and was slower than the heap form, so it was dropped.
 
